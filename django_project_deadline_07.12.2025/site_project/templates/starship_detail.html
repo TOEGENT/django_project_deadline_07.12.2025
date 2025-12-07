@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ starship.name }} — Имперская база данных</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f5f7fa;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #9b59b6;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin: 0;
+      color: #2c3e50;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field strong {
+      display: inline-block;
+      min-width: 140px;
+      color: #555;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #9b59b6;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1em;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+      color: #8e44ad;
+    }
+    .empty {
+      color: #7f8c8d;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ starship.name }}</h1>
+  </header>
+
+  <main class="card">
+    <div class="field">
+      <strong>Модель:</strong> {{ starship.model|default:"—" }}
+    </div>
+    <div class="field">
+      <strong>Производитель:</strong> {{ starship.manufacturer|default:"—" }}
+    </div>
+    <div class="field">
+      <strong>Класс корабля:</strong> {{ starship.starship_class|default:"—" }}
+    </div>
+
+    <a href="{% url 'characters_list' %}" class="back-link">← Назад к списку персонажей</a>
+  </main>
+</body>
+</html>
